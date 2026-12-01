@@ -1,6 +1,6 @@
 {
   "name": "dtpf-api",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Contact-form API behind dtpf.es, the personal portfolio of David T. Pizarro Frick",
   "main": "dist/index.js",
   "author": "David T. Pizarro Frick",
@@ -16,28 +16,28 @@
   "packageManager": "pnpm@12.8.1",
   "dependencies": {
     "compression": "^1.8.2",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.11.4",
-    "nodemailer": "^10.3.1",
+    "mongoose": "^9.13.1",
+    "nodemailer": "^10.6.2",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tsconfig/node24": "^24.0.5",
+    "@tsconfig/node24": "^24.0.6",
     "@types/compression": "^1.8.1",
     "@types/express": "^5.0.6",
-    "@types/node": "~24.19.2",
+    "@types/node": "~24.19.4",
     "@types/supertest": "^7.2.1",
-    "@vitest/coverage-v8": "^5.0.5",
-    "concurrently": "^10.0.6",
-    "mongodb-memory-server": "^11.3.0",
-    "prettier": "^3.9.10",
-    "supertest": "^7.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.0.7",
+    "mongodb-memory-server": "^11.4.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
     "typescript": "^7.0.2",
-    "vite": "~8.3.5",
-    "vitest": "^5.0.5"
+    "vite": "~8.4.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "db": "docker start dtpf-mongodb",
