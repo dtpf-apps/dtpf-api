@@ -1,6 +1,6 @@
 {
   "name": "dtpf-api",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Contact-form API behind dtpf.es, the personal portfolio of David T. Pizarro Frick",
   "main": "dist/index.js",
   "author": "David T. Pizarro Frick",
@@ -13,13 +13,13 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "dependencies": {
     "compression": "^1.8.2",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.13.5",
-    "nodemailer": "^10.6.7",
+    "mongoose": "^9.13.6",
+    "nodemailer": "^10.6.10",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "zod": "^4.6.7"
@@ -32,11 +32,11 @@
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.1.0",
-    "mongodb-memory-server": "^12.0.0",
+    "mongodb-memory-server": "^12.1.0",
     "prettier": "^3.10.3",
     "supertest": "^7.3.2",
-    "typescript": "^7.0.2",
-    "vite": "~8.4.4",
+    "typescript": "^7.1.2",
+    "vite": "~8.4.5",
     "vitest": "^5.1.2"
   },
   "scripts": {
