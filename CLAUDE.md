@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-Backend for the dtpf.es personal portfolio website. Built with Node.js 24, Express 5, TypeScript 7, MongoDB (Mongoose 9) and Zod 4. Package manager: **pnpm**.
+Backend for the dtpf.es personal portfolio website. Built with Node.js 26, Express 5, TypeScript 7, MongoDB (Mongoose 9) and Zod 4. Package manager: **pnpm**.
 
 Serves as the **contact form API** — receives messages, stores in MongoDB, sends email notification via Stalwart Mail Server — plus the frontend error collector and the pre-built frontend itself.
 
