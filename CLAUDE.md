@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-Backend for the dtpf.es personal portfolio website. Built with Node.js 26, Express 5, TypeScript 7, MongoDB (Mongoose 9) and Zod 4. Package manager: **pnpm**.
+Backend for the dtpf.es portfolio website. Built with Node.js 26, Express 5, TypeScript 7, MongoDB (Mongoose 9) and Zod 4, with pnpm.
 
 Serves as the **contact form API** — receives messages, stores in MongoDB, sends email notification via Stalwart Mail Server — plus the frontend error collector and the pre-built frontend itself.
 
@@ -27,7 +27,7 @@ pnpm test:coverage   # Both projects with v8 coverage + thresholds (what CI runs
 
 ### Testing
 
-Vitest 5 with globals and two projects in `vitest.config.mts`; coverage thresholds live there too, and CI runs `typecheck`, `format:check` and `test:coverage` before every deploy (Gitea Actions, `.gitea/workflows/deploy.yml`; GitHub only receives a read-only push mirror). Counts are not kept here: `pnpm test` prints them.
+Vitest 5 with globals and two projects in `vitest.config.mts`; coverage thresholds live there too, and CI runs `typecheck`, `format:check` and `test:coverage` before every deploy (Gitea Actions, `.gitea/workflows/deploy.yml`; GitHub only receives a read-only push mirror).
 
 - **unit** — the pure pieces, each in isolation: config validation, schemas, rate limiter, error middleware, canonical host, security headers, the email service (nodemailer mocked) and the email template.
 - **e2e** — the real Express app over HTTP with supertest against a real MongoDB: `globalSetup.ts` starts one `mongodb-memory-server` per run and provides its URI; `setup.ts` connects each file to its own database and drops it afterwards. Nothing in the request path is mocked except the email service boundary (`sendEmail`), so validation, anti-spam, cooldown, persistence, `trust proxy` keying and the JSON error shape are all exercised for real. The binary is downloaded on first run and cached under `~/.cache/mongodb-binaries`.
@@ -52,7 +52,8 @@ test/
     ├── setup.ts                      # Per-file database, dropped after
     ├── app.e2e.test.ts               # Health, no CORS, canonical host, JSON 404s, static client, 503
     ├── contact.e2e.test.ts           # Every anti-spam layer, validation codes, cooldown race, IP keying
-    └── clientErrors.e2e.test.ts      # Validation, clipping, rate limit
+    ├── clientErrors.e2e.test.ts      # Validation, clipping, rate limit
+    └── requestLog.e2e.test.ts        # The path, never the query
 ```
 
 Key patterns: a unit suite that needs a module boundary replaced uses `vi.hoisted()` for the mock variables its `vi.mock()` factory reads, and `vi.useFakeTimers()` for retry delays. E2E suites give every request its own caller IP (`nextCaller()` → `X-Forwarded-For`) and every contact its own email (`validContact()`), so the rate limiter and the cooldown never leak state between tests. `app.e2e.test.ts` points `CLIENT_DIR` (test-only override of the `client/` directory) at a throwaway fixture so the static block and the per-route HTML resolution run over real HTTP.

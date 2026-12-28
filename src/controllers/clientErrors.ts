@@ -14,6 +14,11 @@ export function reportClientError(req: Request, res: Response) {
   const parsed = clientErrorSchema.safeParse(req.body);
   if (!parsed.success) return sendError(res, 400, 'invalid_client_error');
 
-  logger.error({ clientError: parsed.data }, 'client error');
+  // Both labels are a contract with error-watcher, which reads them from the logs and tells the owner.
+  if (parsed.data.source === 'shown-failure') {
+    logger.warn({ clientError: parsed.data }, 'client error shown');
+  } else {
+    logger.error({ clientError: parsed.data }, 'client error');
+  }
   return res.status(204).end();
 }

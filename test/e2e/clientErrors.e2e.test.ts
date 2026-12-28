@@ -24,9 +24,11 @@ function post(body: object, caller = nextCaller()) {
 }
 
 const logError = vi.spyOn(logger, 'error');
+const logWarn = vi.spyOn(logger, 'warn');
 
 beforeEach(() => {
   logError.mockClear();
+  logWarn.mockClear();
 });
 
 describe('a valid report', () => {
@@ -48,6 +50,41 @@ describe('a valid report', () => {
     const res = await post({ message: 'boom', source: 'unhandled-rejection' });
 
     expect(res.status).toBe(204);
+  });
+
+  it('keeps the page it happened on and not what its address carried', async () => {
+    await post(report({ url: 'https://dtpf.es/contact?email=ana@example.com#form' }));
+
+    expect(logError.mock.calls[0][0]).toMatchObject({ clientError: { url: 'https://dtpf.es/contact' } });
+  });
+});
+
+// Nothing broke, so it is no error of ours; its label is what error-watcher tells the owner about.
+describe('a failure the site told somebody', () => {
+  const shown = {
+    message: 'Error sending. Please try again.',
+    source: 'shown-failure',
+    version: '0.8.9',
+    failed: { method: 'POST', path: '/api/v1/contact-me', status: 503 },
+  };
+
+  it('is logged as a warning, with the version and the request that caused it', async () => {
+    const res = await post(report(shown));
+
+    expect(res.status).toBe(204);
+    expect(logError).not.toHaveBeenCalled();
+    expect(logWarn).toHaveBeenCalledExactlyOnceWith(
+      { clientError: expect.objectContaining(shown) },
+      'client error shown'
+    );
+  });
+
+  it.each([
+    ['whose request is not one', { failed: 'POST /contact-me' }],
+    ['whose request has no status', { failed: { method: 'POST', path: '/x' } }],
+  ])('is refused when it carries one %s', async (_label, overrides) => {
+    expect((await post(report({ ...shown, ...overrides }))).status).toBe(400);
+    expect(logWarn).not.toHaveBeenCalled();
   });
 });
 

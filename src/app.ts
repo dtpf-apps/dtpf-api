@@ -33,7 +33,8 @@ app.use(
     },
     serializers: {
       req(req) {
-        return { method: req.method, url: req.url, id: req.id };
+        // Its path alone: what follows the "?" is whatever somebody put there, and logs are kept.
+        return { method: req.method, url: req.url.split('?', 1)[0], id: req.id };
       },
     },
   })
