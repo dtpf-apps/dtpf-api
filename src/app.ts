@@ -36,6 +36,10 @@ app.use(
         // Its path alone: what follows the "?" is whatever somebody put there, and logs are kept.
         return { method: req.method, url: req.url.split('?', 1)[0], id: req.id };
       },
+      res(res) {
+        // Its status alone: the headers of a redirect repeat the whole address.
+        return { statusCode: res.statusCode };
+      },
     },
   })
 );
