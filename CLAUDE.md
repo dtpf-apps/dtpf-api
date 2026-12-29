@@ -108,11 +108,12 @@ src/
 
 ### API Endpoints
 
-| Method | Path                    | Auth   | Description                                   |
-| ------ | ----------------------- | ------ | --------------------------------------------- |
-| `POST` | `/api/v1/contact-me`    | Public | Submit contact form                           |
-| `POST` | `/api/v1/client-errors` | Public | Report frontend errors (rate limited)         |
-| `GET`  | `/api/v1/connection`    | Public | Health check: `200`, or `503` without MongoDB |
+All public, under `/api/v1`:
+
+- `POST /contact-me` — submit contact form
+- `POST /client-errors` — report frontend errors (rate limited)
+- `GET /client-errors/not-started` — asked for by the message of a page whose code never arrived (rate limited)
+- `GET /connection` — health check: `200`, or `503` without MongoDB
 
 ### Contact Request Pipeline (five anti-spam layers plus validation, in this order)
 

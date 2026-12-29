@@ -124,6 +124,7 @@ All endpoints prefixed with `/api/v1`. Request bodies must be JSON (`415` otherw
 | ------ | ----------------------- | ------ | --------------------------------------------- |
 | `POST` | `/api/v1/contact-me`    | Public | Submit contact form                           |
 | `POST` | `/api/v1/client-errors` | Public | Report frontend errors (rate limited)         |
+| `GET`  | `/api/v1/client-errors/not-started` | Public | Asked for by the message of a page whose code never arrived (rate limited) |
 | `GET`  | `/api/v1/connection`    | Public | Health check: `200`, or `503` without MongoDB |
 
 A client error is logged under one of two labels, which the owner's alerts read: `client error` for what broke, and `client error shown` (a warning) for a failure the site told a visitor, with the request behind it.
